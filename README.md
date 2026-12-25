@@ -3,7 +3,7 @@
 Mapa de calor, DNA dos carros e desgaste de peças da F1 em Interlagos, de 2018 em diante, com coleta automática das próximas edições.
 
 - **Autor:** Davi Gama dos Santos
-- **Versão:** 0.0.1 (estrutura inicial)
+- **Versão:** 0.1.0 (Fase 0: viabilidade)
 - **Última atualização:** 25/12/2026
 
 ## Sobre o projeto
@@ -32,7 +32,11 @@ O escopo completo está em [docs/escopo.md](docs/escopo.md).
 interlagos-pitwall/
 ├── docs/                    # escopo e notas de cada fase
 ├── src/interlagos_pitwall/  # código do projeto
-│   └── config.py            # caminhos, eras de regulamento, siglas de elementos
+│   ├── config.py            # caminhos, eras de regulamento, siglas de elementos
+│   ├── edicoes.py           # localiza o GP em Interlagos no calendário de cada ano
+│   ├── volume.py            # mede voltas, telemetria e tamanho em Parquet
+│   ├── fase0.py             # roda a Fase 0 e gera o relatório
+│   └── fia_pu.py            # extrai o relatório de PU da FIA (PDF)
 ├── tests/                   # testes automatizados (pytest)
 ├── data/                    # dados baixados (fora do Git)
 └── pyproject.toml           # dependências e metadados
@@ -55,11 +59,23 @@ pytest
 
 Os dados ficam em `data/`, que não vai para o Git. Para usar outra pasta, defina a variável de ambiente `INTERLAGOS_DADOS`.
 
+## Fase 0: como rodar
+
+```bash
+# Carga das edições de 2018 a 2026, com relatório em data/relatorios/
+python -m interlagos_pitwall.fase0 --de 2018 --ate 2026
+
+# Extração do relatório de PU da FIA baixado em PDF
+python -m interlagos_pitwall.fia_pu caminho/do/relatorio.pdf --ano 2025
+```
+
+O passo a passo e a nota de decisão estão em [docs/fase-0.md](docs/fase-0.md).
+
 ## Fases
 
 | Fase | Entrega | Situação |
 | --- | --- | --- |
-| 0 | Viabilidade: carga das edições 2018–2026 e extração do relatório de PU da FIA | Em andamento |
+| 0 | Viabilidade: carga das edições 2018–2026 e extração do relatório de PU da FIA | Código pronto; falta rodar com dados reais |
 | 1 | Carga histórica no banco | A fazer |
 | 2 | Mapa de calor e volta fantasma | A fazer |
 | 3 | DNA por temporada e por era | A fazer |
