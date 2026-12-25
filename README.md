@@ -3,7 +3,7 @@
 Mapa de calor, DNA dos carros e desgaste de peças da F1 em Interlagos, de 2018 em diante, com coleta automática das próximas edições.
 
 - **Autor:** Davi Gama dos Santos
-- **Versão:** 0.1.1 (Fase 0: viabilidade)
+- **Versão:** 0.1.2 (Fase 0: viabilidade concluída)
 - **Última atualização:** 25/12/2026
 
 ## Sobre o projeto
@@ -75,8 +75,8 @@ O passo a passo e a nota de decisão estão em [docs/fase-0.md](docs/fase-0.md).
 
 | Fase | Entrega | Situação |
 | --- | --- | --- |
-| 0 | Viabilidade: carga das edições 2018–2026 e extração do relatório de PU da FIA | Código pronto; falta rodar com dados reais |
-| 1 | Carga histórica no banco | A fazer |
+| 0 | Viabilidade: carga das edições 2018–2026 e extração do relatório de PU da FIA | Concluída; falta testar o extrator de PU com um PDF real |
+| 1 | Carga histórica em DuckDB + Parquet | A fazer |
 | 2 | Mapa de calor e volta fantasma | A fazer |
 | 3 | DNA por temporada e por era | A fazer |
 | 4 | Módulo de desgaste | A fazer |

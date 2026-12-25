@@ -61,7 +61,7 @@ def classificar(medidas: dict) -> str:
     """Situação da sessão. O FastF1 não lança erro quando a API falha: só avisa
     no log e devolve tabelas vazias. Por isso a situação vem das contagens."""
     if medidas.get("voltas", 0) == 0:
-        return "vazio"
+        return "parcial: sem voltas" if medidas.get("amostras_carro", 0) > 0 else "vazio"
     if medidas.get("amostras_carro", 0) == 0:
         return "parcial: sem telemetria"
     if not medidas.get("tem_posicao_xy", False):
@@ -182,8 +182,8 @@ def main(argumentos: list[str] | None = None) -> int:
     relatorio = montar_relatorio(linhas)
     destino_csv = pastas["relatorios"] / "fase0_viabilidade.csv"
     destino_md = pastas["relatorios"] / "fase0_resumo.md"
-    relatorio.to_csv(destino_csv, index=False)
-    destino_md.write_text(volume.gerar_resumo(relatorio, com_login=com_login), encoding="utf-8")
+    relatorio.to_csv(destino_csv, index=False, encoding="utf-8-sig")
+    destino_md.write_text(volume.gerar_resumo(relatorio, com_login=com_login), encoding="utf-8-sig")
     print(f"\nRelatório: {destino_csv}\nResumo:    {destino_md}")
     return 0
 

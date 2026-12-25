@@ -1,7 +1,7 @@
 # Fase 0 — Viabilidade
 
 - **Autor:** Davi Gama dos Santos
-- **Versão:** 0.1.1
+- **Versão:** 0.1.2
 - **Última atualização:** 25/12/2026
 
 ## Objetivo
@@ -34,6 +34,7 @@ O ano de 2020 deve aparecer como `sem_gp`, porque não houve GP em Interlagos.
 | Situação | Significado |
 | --- | --- |
 | `ok` | Voltas, telemetria e posição x/y carregadas |
+| `parcial: sem voltas` | Veio a telemetria do carro, mas nenhuma volta cronometrada |
 | `parcial: sem telemetria` | Vieram voltas, mas não a telemetria do carro |
 | `parcial: sem posição x/y` | Veio a telemetria, mas não a posição na pista |
 | `vazio` | Nenhuma volta. O FastF1 não lança erro quando a API falha, só avisa no log |
@@ -66,13 +67,31 @@ O extrator tenta, nesta ordem: a tabela com cabeçalho, a tabela sem cabeçalho 
 
 ## Nota de decisão
 
-Preencher depois de rodar a carga e o extrator.
+Carga rodada em 25/12/2026 no Windows, com Python 3.14, FastF1 3.10 e sem conta F1, para as edições de 2018 a 2026.
+
+| Ano | Sessões ok | Sessões com problema | Voltas | Posição x/y | Tamanho (MB) |
+| --- | --- | --- | --- | --- | --- |
+| 2018 | 5 | 0 | 3291 | sim | 34,9 |
+| 2019 | 5 | 0 | 2914 | sim | 34,3 |
+| 2020 | sem GP em Interlagos | – | – | – | – |
+| 2021 | 4 | 1 (Sprint) | 2865 | sim | 34,7 |
+| 2022 | 5 | 0 | 3393 | sim | 38,1 |
+| 2023 | 4 | 1 (Sprint) | 2178 | sim | 31,3 |
+| 2024 | 4 | 1 (Sprint) | 2339 | sim | 33,4 |
+| 2025 | 5 | 0 | 2892 | sim | 35,1 |
+| 2026 | 5 | 0 | 3576 | sim | 46,1 |
 
 | Pergunta | Resultado | Decisão |
 | --- | --- | --- |
-| Edições com situação `ok` em todas as sessões | | |
-| Tamanho médio por edição (MB) | | |
-| Tempo de carga por edição, sem cache | | |
-| Extração do relatório de PU | | |
-| Banco: SQLite ou PostgreSQL | | |
-| Onde o daemon vai rodar | | |
+| Edições completas | 5 de 8. Nas Sprints de 2021, 2023 e 2024 veio a telemetria do carro (339 mil a 400 mil amostras), mas nenhuma volta | Seguir com o FastF1. Na Fase 1, buscar as voltas das Sprints de 2023 e 2024 no OpenF1; a de 2021 fica só com telemetria se não houver outra fonte |
+| Conta F1 | Não foi necessária: as oito edições carregaram sem login | Rodar sem `--login`; rever se a F1 mudar o acesso |
+| Tamanho | Média de 36,0 MB por edição em Parquet (zstd), de 31,3 a 46,1 MB; cerca de 288 MB nas oito | Volume pequeno, sem necessidade de servidor de banco |
+| Tempo de carga, sem cache | Cerca de 40 minutos para as oito edições (estimado pelo horário da execução; o tempo exato por sessão está no CSV) | A carga histórica roda uma vez; o daemon baixa uma edição por ano |
+| Extração do relatório de PU | Pendente: falta testar com um PDF real da FIA | Testar antes da Fase 4 |
+| Banco | — | DuckDB + Parquet: arquivo único, sem servidor, e o DuckDB lê o Parquet direto |
+| Onde o daemon vai rodar | — | Decidir na Fase 5 |
+
+Observações para a Fase 1:
+
+- A telemetria traz números que não são do grid (241 a 243 em 2025, 50 e 51 em 2026), provavelmente carros de segurança e de resgate. A carga filtra pelos pilotos do resultado da sessão.
+- A Sprint de 2023 veio com exatamente 400 mil amostras do carro; conferir se o arquivo está completo.

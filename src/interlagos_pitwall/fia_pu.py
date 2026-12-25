@@ -202,7 +202,7 @@ def main(argumentos: list[str] | None = None) -> int:
     tabela.insert(0, "evento", args.evento)
     tabela.insert(0, "ano", args.ano)
     destino = config.garantir_pastas()["processados"] / f"pu_elementos_{args.ano}.csv"
-    tabela.to_csv(destino, index=False)
+    tabela.to_csv(destino, index=False, encoding="utf-8-sig")
     print(tabela.to_string(index=False))
     print(f"\n{len(tabela)} pilotos gravados em {destino}")
     return 0

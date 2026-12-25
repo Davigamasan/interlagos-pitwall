@@ -133,6 +133,7 @@ def test_classificar_sessao():
     assert fase0.classificar(completa) == "ok"
     assert fase0.classificar(sem_telemetria) == "parcial: sem telemetria"
     assert fase0.classificar({"voltas": 0}) == "vazio"
+    assert fase0.classificar({"voltas": 0, "amostras_carro": 338920}) == "parcial: sem voltas"
 
 
 def test_sessao_vazia_nao_conta_como_ok(monkeypatch, tmp_path):
