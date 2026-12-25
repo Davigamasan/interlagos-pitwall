@@ -7,12 +7,15 @@ Autor: Davi Gama dos Santos
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 # Raiz do repositório (src/interlagos_pitwall/config.py -> sobe duas pastas)
 RAIZ = Path(__file__).resolve().parents[2]
 
-# Interlagos no calendário do FastF1
+# Interlagos no calendário do FastF1 e na Jolpica
+CIRCUITO_ID = "interlagos"
+NOME_CIRCUITO = "Autódromo José Carlos Pace (Interlagos)"
 PAIS_INTERLAGOS = "Brazil"
 LOCAIS_INTERLAGOS = ("são paulo", "sao paulo", "interlagos")
 EXTENSAO_PISTA_M = 4309
@@ -39,6 +42,14 @@ def era_do_ano(ano: int) -> str:
     raise ValueError(f"Temporada fora das eras previstas: {ano}")
 
 
+ARQUIVO_BANCO = "pitwall.duckdb"
+
+
+def slug(texto: str) -> str:
+    """'Practice 1' -> 'practice_1' (nome seguro para pastas e identificadores)."""
+    return re.sub(r"[^a-z0-9]+", "_", str(texto).lower()).strip("_")
+
+
 def pasta_dados() -> Path:
     """Pasta base dos dados; pode ser trocada pela variável INTERLAGOS_DADOS."""
     return Path(os.environ.get("INTERLAGOS_DADOS") or RAIZ / "data")
@@ -52,7 +63,13 @@ def pastas() -> dict[str, Path]:
         "brutos": base / "brutos",
         "processados": base / "processados",
         "relatorios": base / "relatorios",
+        "telemetria": base / "telemetria",
     }
+
+
+def caminho_banco() -> Path:
+    """Arquivo do banco DuckDB, dentro da pasta de dados."""
+    return pasta_dados() / ARQUIVO_BANCO
 
 
 def garantir_pastas() -> dict[str, Path]:

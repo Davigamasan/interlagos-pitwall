@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "interlagos-pitwall"
-version = "0.1.3"
+version = "0.2.0"
 description = "Mapa de calor, DNA dos carros e desgaste de peças da F1 em Interlagos"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -14,6 +14,8 @@ dependencies = [
     "pandas>=2.0",
     "pyarrow>=14",
     "pdfplumber>=0.10",
+    "duckdb>=1.1",
+    "requests>=2.28",
 ]
 
 [project.optional-dependencies]

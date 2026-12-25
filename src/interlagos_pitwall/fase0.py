@@ -22,7 +22,6 @@ import io
 import json
 import logging
 import os
-import re
 import sys
 import time
 from pathlib import Path
@@ -54,7 +53,7 @@ COLUNAS_RELATORIO = [
 
 def nome_de_pasta(texto: str) -> str:
     """'Practice 1' -> 'practice_1' (nome seguro para pastas)."""
-    return re.sub(r"[^a-z0-9]+", "_", texto.lower()).strip("_")
+    return config.slug(texto)
 
 
 def classificar(medidas: dict) -> str:
