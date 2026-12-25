@@ -2,7 +2,7 @@
 
 - **Autor:** Davi Gama dos Santos
 - **Versão do escopo:** 0.3
-- **Última atualização:** 25/12/2026
+- **Última atualização:** 25/12/2026 (banco definido: DuckDB + Parquet)
 
 ## Objetivo
 
@@ -60,7 +60,7 @@ Os tipos de elemento mudam com o regulamento: até 2025 havia MGU-H; em 2026 ele
 ## Fases
 
 0. Viabilidade: carga das edições 2018–2026 e extração do relatório de PU da FIA.
-1. Carga histórica no banco.
+1. Carga histórica em DuckDB + Parquet (decidido na Fase 0).
 2. Mapa de calor e volta fantasma entre anos.
 3. DNA por temporada e por era.
 4. Módulo de desgaste.
