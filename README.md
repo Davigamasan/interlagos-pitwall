@@ -3,7 +3,7 @@
 Mapa de calor, DNA dos carros e desgaste de peças da F1 em Interlagos, de 2018 em diante, com coleta automática das próximas edições.
 
 - **Autor:** Davi Gama dos Santos
-- **Versão:** 0.1.0 (Fase 0: viabilidade)
+- **Versão:** 0.1.1 (Fase 0: viabilidade)
 - **Última atualização:** 25/12/2026
 
 ## Sobre o projeto

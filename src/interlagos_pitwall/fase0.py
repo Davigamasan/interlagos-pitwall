@@ -8,6 +8,7 @@ bruta de cada sessão, com a data da coleta, que a Fase 1 reaproveita.
 Uso:
     python -m interlagos_pitwall.fase0 --de 2018 --ate 2026
     python -m interlagos_pitwall.fase0 --de 2025 --ate 2025 --sessoes Race --salvar-brutos
+    python -m interlagos_pitwall.fase0 --de 2026 --ate 2026 --login
 
 Autor: Davi Gama dos Santos
 Última atualização: 25/12/2026
@@ -17,8 +18,12 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import io
 import json
+import logging
+import os
 import re
+import sys
 import time
 from pathlib import Path
 
@@ -120,6 +125,27 @@ def medir_ano(ano: int, sessoes_filtro: list[str] | None, pasta_brutos: Path | N
     return linhas
 
 
+def preparar_login(pedir_login: bool) -> bool:
+    """Decide se a carga usa a conta F1 e evita que o FastF1 trave pedindo senha.
+
+    Desde outubro de 2026 a F1 exige login nas suas APIs de dados, e o FastF1
+    (3.9 em diante) pede e-mail e senha no terminal a cada requisição sem
+    token. Sem --login e sem F1_USERNAME/F1_PASSWORD, a entrada do terminal é
+    desligada: o FastF1 segue sem login e a sessão aparece como vazio ou
+    parcial no relatório, que é justamente o que a Fase 0 quer medir.
+    """
+    tem_credenciais = bool(os.environ.get("F1_USERNAME") and os.environ.get("F1_PASSWORD"))
+    if pedir_login or tem_credenciais:
+        print("Conta F1: login ativado (o token fica salvo por alguns dias).")
+        return True
+
+    sys.stdin = io.StringIO()
+    # O aviso de login se repetiria a cada requisição; basta o aviso abaixo
+    logging.getLogger("fastf1.fastf1.internals.f1account.transport").setLevel(logging.ERROR)
+    print("Conta F1: sem login. Use --login se tiver F1TV Access.")
+    return False
+
+
 def montar_relatorio(linhas: list[dict]) -> pd.DataFrame:
     """Organiza as linhas medidas nas colunas fixas do relatório."""
     relatorio = pd.DataFrame(linhas)
@@ -135,13 +161,19 @@ def main(argumentos: list[str] | None = None) -> int:
     parser.add_argument("--ate", type=int, default=dt.date.today().year)
     parser.add_argument("--sessoes", nargs="*", help='ex.: --sessoes Qualifying Race (padrão: todas)')
     parser.add_argument("--salvar-brutos", action="store_true", help="grava a cópia bruta de cada sessão")
+    parser.add_argument(
+        "--login",
+        action="store_true",
+        help="deixa o FastF1 pedir e-mail e senha da conta F1 (F1TV Access ou superior)",
+    )
     args = parser.parse_args(argumentos)
 
     import fastf1
 
     pastas = config.garantir_pastas()
-    fastf1.Cache.enable_cache(str(pastas["cache"]))
+    fastf1.Cache.configure(cache_dir=str(pastas["cache"]))
     fastf1.set_log_level("WARNING")
+    com_login = preparar_login(args.login)
 
     linhas: list[dict] = []
     for ano in range(args.de, args.ate + 1):
@@ -151,7 +183,7 @@ def main(argumentos: list[str] | None = None) -> int:
     destino_csv = pastas["relatorios"] / "fase0_viabilidade.csv"
     destino_md = pastas["relatorios"] / "fase0_resumo.md"
     relatorio.to_csv(destino_csv, index=False)
-    destino_md.write_text(volume.gerar_resumo(relatorio), encoding="utf-8")
+    destino_md.write_text(volume.gerar_resumo(relatorio, com_login=com_login), encoding="utf-8")
     print(f"\nRelatório: {destino_csv}\nResumo:    {destino_md}")
     return 0
 

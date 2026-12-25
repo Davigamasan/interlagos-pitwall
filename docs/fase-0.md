@@ -1,7 +1,7 @@
 # Fase 0 — Viabilidade
 
 - **Autor:** Davi Gama dos Santos
-- **Versão:** 0.1.0
+- **Versão:** 0.1.1
 - **Última atualização:** 25/12/2026
 
 ## Objetivo
@@ -40,7 +40,16 @@ O ano de 2020 deve aparecer como `sem_gp`, porque não houve GP em Interlagos.
 | `sem_gp` | Não houve GP em Interlagos naquele ano |
 | `erro: ...` | Falha ao carregar, com a mensagem original |
 
-O FastF1 pode avisar que não conseguiu entrar com uma conta da F1 e seguir sem ela. Isso é esperado. Se sessões recentes vierem `vazio` ou `parcial`, uma conta pode ser necessária: o FastF1 lê as variáveis `F1_USERNAME` e `F1_PASSWORD`. Guarde-as só no arquivo `.env`, que fica fora do Git, e nunca no código.
+### Conta F1
+
+Desde outubro de 2026 a F1 exige login nas suas APIs de dados, e o FastF1 (3.9 em diante) pede e-mail e senha de uma conta com F1TV Access ou plano superior.
+
+- **Sem `--login` (padrão):** o programa não pede senha e segue sem conta. Sessões que dependem de login aparecem como `vazio` ou `parcial`. Esse é o teste que mostra o que ainda é público.
+- **Com `--login`:** o FastF1 pede e-mail e senha uma vez e guarda só um token, válido por alguns dias. Também dá para usar as variáveis `F1_USERNAME` e `F1_PASSWORD`, guardadas apenas no arquivo `.env`, que fica fora do Git.
+
+```bash
+python -m interlagos_pitwall.fase0 --de 2018 --ate 2026 --login
+```
 
 ## Como extrair o relatório de PU da FIA
 

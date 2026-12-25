@@ -156,3 +156,29 @@ def test_sessao_vazia_nao_conta_como_ok(monkeypatch, tmp_path):
     linhas = fase0.medir_ano(2024, None, tmp_path)
     assert linhas[0]["status"] == "vazio"
     assert not (tmp_path / "2024").exists()
+
+
+def test_sem_login_desliga_o_pedido_de_senha(monkeypatch):
+    import io
+    import sys
+
+    monkeypatch.delenv("F1_USERNAME", raising=False)
+    monkeypatch.delenv("F1_PASSWORD", raising=False)
+    monkeypatch.setattr(sys, "stdin", sys.stdin)
+    assert fase0.preparar_login(False) is False
+    assert isinstance(sys.stdin, io.StringIO)
+    assert sys.stdin.isatty() is False
+
+
+def test_login_com_credenciais_no_ambiente(monkeypatch):
+    import sys
+
+    monkeypatch.setenv("F1_USERNAME", "email@exemplo.com")
+    monkeypatch.setenv("F1_PASSWORD", "segredo")
+    entrada = sys.stdin
+    assert fase0.preparar_login(False) is True
+    assert sys.stdin is entrada
+
+
+def test_resumo_informa_uso_da_conta():
+    assert "Conta F1 (F1TV): não usada." in volume.gerar_resumo(pd.DataFrame(), com_login=False)

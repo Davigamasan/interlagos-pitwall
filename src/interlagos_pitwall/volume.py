@@ -97,11 +97,12 @@ def medir_tabelas(tabelas: dict[str, pd.DataFrame]) -> dict:
     return medidas
 
 
-def gerar_resumo(relatorio: pd.DataFrame) -> str:
+def gerar_resumo(relatorio: pd.DataFrame, com_login: bool | None = None) -> str:
     """Resumo em Markdown do relatório da Fase 0, por ano."""
-    linhas = [
-        "# Resultado da Fase 0 — viabilidade da carga de Interlagos",
-        "",
+    linhas = ["# Resultado da Fase 0 — viabilidade da carga de Interlagos", ""]
+    if com_login is not None:
+        linhas += [f"Conta F1 (F1TV): {'usada' if com_login else 'não usada'}.", ""]
+    linhas += [
         "| Ano | Sessões ok | Sessões com problema | Voltas | Posição x/y | Tamanho (MB) |",
         "| --- | --- | --- | --- | --- | --- |",
     ]
