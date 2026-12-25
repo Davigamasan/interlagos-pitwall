@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "interlagos-pitwall"
+version = "0.0.1"
+description = "Mapa de calor, DNA dos carros e desgaste de peças da F1 em Interlagos"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Davi Gama dos Santos" }]
+dependencies = [
+    "fastf1>=3.4",
+    "pandas>=2.0",
+    "pyarrow>=14",
+    "pdfplumber>=0.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

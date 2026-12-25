@@ -1,0 +1,21 @@
+# Dados baixados e gerados (podem ser recriados pelos scripts)
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Ambientes virtuais e configurações locais
+.venv/
+venv/
+.env
+
+# Editores e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
