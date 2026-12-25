@@ -1,7 +1,7 @@
 # Fase 0 — Viabilidade
 
 - **Autor:** Davi Gama dos Santos
-- **Versão:** 0.1.2
+- **Versão:** 0.1.3
 - **Última atualização:** 25/12/2026
 
 ## Objetivo
@@ -86,7 +86,7 @@ Carga rodada em 25/12/2026 no Windows, com Python 3.14, FastF1 3.10 e sem conta 
 | Edições completas | 5 de 8. Nas Sprints de 2021, 2023 e 2024 veio a telemetria do carro (339 mil a 400 mil amostras), mas nenhuma volta | Seguir com o FastF1. Na Fase 1, buscar as voltas das Sprints de 2023 e 2024 no OpenF1; a de 2021 fica só com telemetria se não houver outra fonte |
 | Conta F1 | Não foi necessária: as oito edições carregaram sem login | Rodar sem `--login`; rever se a F1 mudar o acesso |
 | Tamanho | Média de 36,0 MB por edição em Parquet (zstd), de 31,3 a 46,1 MB; cerca de 288 MB nas oito | Volume pequeno, sem necessidade de servidor de banco |
-| Tempo de carga, sem cache | Cerca de 40 minutos para as oito edições (estimado pelo horário da execução; o tempo exato por sessão está no CSV) | A carga histórica roda uma vez; o daemon baixa uma edição por ano |
+| Tempo de carga, sem cache | 29,4 minutos para as oito edições (soma dos tempos por sessão no CSV), cerca de 3,7 minutos por edição | A carga histórica roda uma vez; o daemon baixa uma edição por ano em poucos minutos |
 | Extração do relatório de PU | Pendente: falta testar com um PDF real da FIA | Testar antes da Fase 4 |
 | Banco | — | DuckDB + Parquet: arquivo único, sem servidor, e o DuckDB lê o Parquet direto |
 | Onde o daemon vai rodar | — | Decidir na Fase 5 |
