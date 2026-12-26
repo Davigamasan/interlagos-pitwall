@@ -3,7 +3,7 @@
 Mapa de calor, DNA dos carros e desgaste de peças da F1 em Interlagos, de 2018 em diante, com coleta automática das próximas edições.
 
 - **Autor:** Davi Gama dos Santos
-- **Versão:** 0.1.3 (Fase 0: viabilidade concluída)
+- **Versão:** 0.2.0 (Fase 1: carga histórica)
 - **Última atualização:** 25/12/2026
 
 ## Sobre o projeto
@@ -36,7 +36,13 @@ interlagos-pitwall/
 │   ├── edicoes.py           # localiza o GP em Interlagos no calendário de cada ano
 │   ├── volume.py            # mede voltas, telemetria e tamanho em Parquet
 │   ├── fase0.py             # roda a Fase 0 e gera o relatório
-│   └── fia_pu.py            # extrai o relatório de PU da FIA (PDF)
+│   ├── fia_pu.py            # extrai o relatório de PU da FIA (PDF)
+│   ├── banco.py             # esquema DuckDB e gravação sem duplicar
+│   ├── carga_fastf1.py      # edições de 2018 em diante, com telemetria em Parquet
+│   ├── openf1.py            # completa as sessões sem voltas (Sprints 2023 e 2024)
+│   ├── historico.py         # edições até 2017 pela Jolpica
+│   ├── validacao.py         # voltas no banco x resultado oficial
+│   └── fase1.py             # roda a Fase 1
 ├── tests/                   # testes automatizados (pytest)
 ├── data/                    # dados baixados (fora do Git)
 └── pyproject.toml           # dependências e metadados
@@ -71,12 +77,24 @@ python -m interlagos_pitwall.fia_pu caminho/do/relatorio.pdf --ano 2025
 
 O passo a passo e a nota de decisão estão em [docs/fase-0.md](docs/fase-0.md).
 
+## Fase 1: como rodar
+
+```bash
+# Carga de todas as edições no banco data/pitwall.duckdb
+python -m interlagos_pitwall.fase1
+
+# Inclui os tempos de volta de 1996 a 2017 (rodar de novo após 1 hora se a Jolpica limitar)
+python -m interlagos_pitwall.fase1 --voltas-historicas
+```
+
+Tabelas, opções e consultas de exemplo em [docs/fase-1.md](docs/fase-1.md).
+
 ## Fases
 
 | Fase | Entrega | Situação |
 | --- | --- | --- |
-| 0 | Viabilidade: carga das edições 2018–2026 e extração do relatório de PU da FIA | Concluída; falta testar o extrator de PU com um PDF real |
-| 1 | Carga histórica em DuckDB + Parquet | A fazer |
+| 0 | Viabilidade: carga das edições 2018–2026 e extração do relatório de PU da FIA | Concluída (falta testar o extrator de PU com um PDF real) |
+| 1 | Carga histórica em DuckDB + Parquet | Código pronto; falta rodar com dados reais |
 | 2 | Mapa de calor e volta fantasma | A fazer |
 | 3 | DNA por temporada e por era | A fazer |
 | 4 | Módulo de desgaste | A fazer |

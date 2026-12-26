@@ -42,7 +42,7 @@ def juntar_por_piloto(por_piloto: dict | None) -> pd.DataFrame:
     return pd.concat(partes, ignore_index=True) if partes else pd.DataFrame()
 
 
-def _tabela_ou_vazia(sessao, atributo: str):
+def ler_atributo(sessao, atributo: str):
     """Lê um atributo da sessão; devolve vazio se o FastF1 não o carregou."""
     try:
         valor = getattr(sessao, atributo)
@@ -53,12 +53,12 @@ def _tabela_ou_vazia(sessao, atributo: str):
 
 def tabelas_da_sessao(sessao) -> dict[str, pd.DataFrame]:
     """Voltas, telemetria do carro, posição (x/y) e clima de uma sessão."""
-    voltas = _tabela_ou_vazia(sessao, "laps")
-    clima = _tabela_ou_vazia(sessao, "weather_data")
+    voltas = ler_atributo(sessao, "laps")
+    clima = ler_atributo(sessao, "weather_data")
     return {
         "voltas": pd.DataFrame(voltas) if voltas is not None else pd.DataFrame(),
-        "carro": juntar_por_piloto(_tabela_ou_vazia(sessao, "car_data")),
-        "posicao": juntar_por_piloto(_tabela_ou_vazia(sessao, "pos_data")),
+        "carro": juntar_por_piloto(ler_atributo(sessao, "car_data")),
+        "posicao": juntar_por_piloto(ler_atributo(sessao, "pos_data")),
         "clima": pd.DataFrame(clima) if clima is not None else pd.DataFrame(),
     }
 
